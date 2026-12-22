@@ -133,6 +133,8 @@
         el.textContent = Math.round(obj.v).toLocaleString('en-IN') + suffix;
       } });
     });
+    // Giant wordmark reveal
+    gsap.fromTo('.giant', {y:80, opacity:0, letterSpacing:'.08em'}, {y:0, opacity:1, letterSpacing:'-.03em', duration:1.3, delay:2.35, ease:'power4.out'});
     // Intro phones float
     gsap.to('.intro-phones .phone', { y:-10, duration:1.6, ease:'sine.inOut', yoyo:true, repeat:-1, stagger:.18 });
   })();
