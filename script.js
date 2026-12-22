@@ -75,3 +75,64 @@
       });
     }
   })();
+
+
+  // GSAP: scroll reveal, project hover, smooth transitions
+  (function(){
+    if (!window.gsap) return;
+    gsap.registerPlugin(ScrollTrigger);
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+    // Scroll reveal (overrides CSS reveal with GSAP easing)
+    gsap.utils.toArray('.reveal').forEach(function(el){
+      gsap.fromTo(el, {y:44, opacity:0}, {
+        y:0, opacity:1, duration:1, ease:'power3.out',
+        scrollTrigger:{ trigger:el, start:'top 88%', once:true }
+      });
+    });
+    // Section headings: slight parallax drift
+    gsap.utils.toArray('section h2').forEach(function(h){
+      gsap.fromTo(h, {y:26}, { y:0, ease:'none',
+        scrollTrigger:{ trigger:h, start:'top 95%', end:'top 55%', scrub:1 } });
+    });
+    // Marquee: GSAP loop, slows on hover
+    var track = document.querySelector('.marquee-track');
+    if (track) {
+      track.style.animation = 'none';
+      var loop = gsap.to(track, { xPercent:-50, duration:20, ease:'none', repeat:-1 });
+      track.parentElement.addEventListener('pointerenter', function(){ gsap.to(loop, {timeScale:.25, duration:.4}); });
+      track.parentElement.addEventListener('pointerleave', function(){ gsap.to(loop, {timeScale:1, duration:.4}); });
+    }
+    // Project hover: GSAP tilt + lift
+    if (matchMedia('(hover:hover)').matches) {
+      document.querySelectorAll('.work-card').forEach(function(card){
+        card.addEventListener('pointermove', function(e){
+          var r = card.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          gsap.to(card, { rotateY:x*10, rotateX:-y*10, y:-8, transformPerspective:800, duration:.5, ease:'power2.out' });
+        });
+        card.addEventListener('pointerleave', function(){
+          gsap.to(card, { rotateY:0, rotateX:0, y:0, duration:.7, ease:'elastic.out(1,.55)' });
+        });
+      });
+      // Magnetic buttons
+      document.querySelectorAll('.btn, .pill').forEach(function(btn){
+        btn.addEventListener('pointermove', function(e){
+          var r = btn.getBoundingClientRect();
+          gsap.to(btn, { x:(e.clientX-r.left-r.width/2)*.18, y:(e.clientY-r.top-r.height/2)*.28, duration:.4, ease:'power2.out' });
+        });
+        btn.addEventListener('pointerleave', function(){ gsap.to(btn, { x:0, y:0, duration:.6, ease:'elastic.out(1,.4)' }); });
+      });
+    }
+    // Hero stats counters with GSAP
+    document.querySelectorAll('.stat strong').forEach(function(el){
+      var num = parseInt(el.textContent.replace(/[^0-9]/g,''), 10);
+      if (!num) return;
+      var suffix = el.textContent.replace(/[0-9,]/g,''), obj = {v:0};
+      gsap.to(obj, { v:num, duration:2, delay:2.6, ease:'power3.out', onUpdate:function(){
+        el.textContent = Math.round(obj.v).toLocaleString('en-IN') + suffix;
+      } });
+    });
+    // Intro phones float
+    gsap.to('.intro-phones .phone', { y:-10, duration:1.6, ease:'sine.inOut', yoyo:true, repeat:-1, stagger:.18 });
+  })();
