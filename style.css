@@ -210,3 +210,27 @@
   .team-more { margin-top:18px; }
   .team-more .member { opacity:.92; }
   @media (max-width:640px) { .team { grid-template-columns:1fr; } }
+  /* Colour mix: gold, teal and coral accents on white + black */
+  .giant { background:linear-gradient(92deg,#111 55%,#c9a35c 82%,#0f766e); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .eyebrow { border-color:#c9a35c; color:#8a6d2f; background:#fffaf0; }
+  .sec-label { color:#8a6d2f; border-top-color:#c9a35c; }
+  h1 em, h2 em { color:#0f766e; font-family:Georgia,serif; }
+  .btn { background:linear-gradient(135deg,#111,#2b2b2b); }
+  .btn:hover { background:linear-gradient(135deg,#0f766e,#115e59); }
+  .step { border-top:3px solid #c9a35c; }
+  .step:nth-child(3n+2) { border-top-color:#0f766e; }
+  .step:nth-child(3n) { border-top-color:#e4572e; }
+  .step b { color:#8a6d2f; }
+  .service-num { -webkit-text-stroke:1.5px #c9a35c; }
+  .service:hover { background:#fffaf0; }
+  .pill { border-color:#0f766e; color:#0f766e; }
+  .pill:hover { background:#0f766e; color:#fff; }
+  .stat strong { color:#111; }
+  .stat:nth-child(2) strong { color:#0f766e; }
+  .stat:nth-child(3) strong { color:#b3872e; }
+  .marquee { background:linear-gradient(90deg,#111,#134e4a 60%,#111); }
+  .final { background:linear-gradient(140deg,#111 55%,#134e4a); }
+  .final .btn { background:#c9a35c; color:#111; }
+  #progress { background:linear-gradient(90deg,#c9a35c,#0f766e,#e4572e); }
+  .work-tag { color:#8a6d2f; }
+  .nav-links a::after { background:#c9a35c; }
