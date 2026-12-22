@@ -206,3 +206,7 @@
   @keyframes lineGrow { to { width:min(520px,72vw); } }
   #intro .intro-tag { color:#c9a35c; font-size:11px; letter-spacing:.42em; padding-left:.42em; opacity:0; animation:introFade 1s .9s ease forwards; }
   #intro.hide { transform:translateY(-100%); }
+  .team { grid-template-columns:repeat(2,1fr); }
+  .team-more { margin-top:18px; }
+  .team-more .member { opacity:.92; }
+  @media (max-width:640px) { .team { grid-template-columns:1fr; } }
