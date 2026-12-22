@@ -1,7 +1,7 @@
 
   // Intro overlay
   var intro = document.getElementById('intro');
-  setTimeout(function(){ intro.classList.add('hide'); }, 2400);
+  setTimeout(function(){ intro.classList.add('hide'); }, 2150);
   intro.addEventListener('click', function(){ intro.classList.add('hide'); });
   // Scroll progress
   var bar = document.getElementById('progress');
@@ -38,6 +38,20 @@
   }
 
 
+  (function(){
+    var count = document.querySelector('.intro-count');
+    if (!count) return;
+    var start = null;
+    var tick = function(t){
+      if (!start) start = t;
+      var p = Math.min((t - start) / 1600, 1);
+      count.textContent = Math.round(p * 100) + '%';
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  })();
+
+
   // Hero headline: word-by-word reveal after intro
   (function(){
     var h1 = document.querySelector('.hero h1');
@@ -60,7 +74,7 @@
       h1.querySelectorAll('.word > span').forEach(function(s, i){ s.style.transitionDelay = (0.12 + i * 0.09) + 's'; });
     }
     var hero = document.querySelector('.hero');
-    setTimeout(function(){ if (hero) hero.classList.add('ready'); }, 2350);
+    setTimeout(function(){ if (hero) hero.classList.add('ready'); }, 2100);
     var introEl = document.getElementById('intro');
     if (introEl) introEl.addEventListener('click', function(){ if (hero) hero.classList.add('ready'); });
     // Gentle 3D tilt on work cards (desktop pointer only)
@@ -129,12 +143,12 @@
       var num = parseInt(el.textContent.replace(/[^0-9]/g,''), 10);
       if (!num) return;
       var suffix = el.textContent.replace(/[0-9,]/g,''), obj = {v:0};
-      gsap.to(obj, { v:num, duration:2, delay:2.6, ease:'power3.out', onUpdate:function(){
+      gsap.to(obj, { v:num, duration:2, delay:2.4, ease:'power3.out', onUpdate:function(){
         el.textContent = Math.round(obj.v).toLocaleString('en-IN') + suffix;
       } });
     });
     // Giant wordmark reveal
-    gsap.fromTo('.giant', {y:80, opacity:0, letterSpacing:'.08em'}, {y:0, opacity:1, letterSpacing:'-.03em', duration:1.3, delay:2.35, ease:'power4.out'});
+    gsap.fromTo('.giant', {y:80, opacity:0, letterSpacing:'.08em'}, {y:0, opacity:1, letterSpacing:'-.03em', duration:1.3, delay:2.1, ease:'power4.out'});
     // Intro phones float
     gsap.to('.intro-phones .phone', { y:-10, duration:1.6, ease:'sine.inOut', yoyo:true, repeat:-1, stagger:.18 });
   })();
