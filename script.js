@@ -1,7 +1,7 @@
 
   // Intro overlay
   var intro = document.getElementById('intro');
-  setTimeout(function(){ intro.classList.add('hide'); }, 2150);
+  setTimeout(function(){ intro.classList.add('hide'); }, 3400);
   intro.addEventListener('click', function(){ intro.classList.add('hide'); });
   // Scroll progress
   var bar = document.getElementById('progress');
@@ -36,6 +36,54 @@
     addEventListener('pointermove', function(e){ if (down) row.scrollLeft = startL - (e.clientX - startX); });
     addEventListener('pointerup', function(){ down=false; });
   }
+
+
+  // Cinematic roadmap motion (GSAP)
+  (function(){
+    if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+    // Selected work: left-to-right mask + slow zoom
+    gsap.utils.toArray('.work-card').forEach(function(card, i){
+      gsap.fromTo(card, {clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0 0% 0 0)', duration:1.1, delay:(i%3)*.12, ease:'power3.inOut',
+        scrollTrigger:{trigger:card, start:'top 88%', once:true}});
+      var img = card.querySelector('img');
+      if (img) gsap.fromTo(img, {scale:1}, {scale:1.04, duration:2.8, ease:'sine.out',
+        scrollTrigger:{trigger:card, start:'top 88%', once:true}});
+    });
+    // Services: numbers first, then rows
+    gsap.utils.toArray('.service').forEach(function(row, i){
+      var tl = gsap.timeline({scrollTrigger:{trigger:row, start:'top 90%', once:true}});
+      tl.fromTo(row.querySelector('.service-num'), {opacity:0, x:-24}, {opacity:1, x:0, duration:.6, ease:'power3.out'})
+        .fromTo(row, {opacity:0, y:26}, {opacity:1, y:0, duration:.7, ease:'power3.out'}, '-=.35');
+    });
+    // Process: connecting gold line draw
+    var process = document.querySelectorAll('.process')[1];
+    if (process) {
+      process.style.position = 'relative';
+      var line = document.createElement('div');
+      line.style.cssText = 'position:absolute;top:-14px;left:0;height:2px;width:100%;background:linear-gradient(90deg,#c9a35c,#0f766e);transform-origin:left;transform:scaleX(0)';
+      process.appendChild(line);
+      gsap.to(line, {scaleX:1, duration:1.6, ease:'power3.inOut',
+        scrollTrigger:{trigger:process, start:'top 85%', once:true}});
+    }
+    // Who we help: gentle horizontal slide
+    gsap.utils.toArray('.process').forEach(function(grid, gi){
+      if (gi !== 2) return;
+      gsap.fromTo(grid.children, {opacity:0, x:44}, {opacity:1, x:0, duration:.8, stagger:.1, ease:'power3.out',
+        scrollTrigger:{trigger:grid, start:'top 88%', once:true}});
+    });
+    // Team: soft image mask reveal
+    gsap.utils.toArray('.member .photo').forEach(function(photo, i){
+      gsap.fromTo(photo, {clipPath:'inset(100% 0 0 0)'}, {clipPath:'inset(0% 0 0 0)', duration:1.1, delay:(i%2)*.15, ease:'power3.inOut',
+        scrollTrigger:{trigger:photo, start:'top 90%', once:true}});
+    });
+    // Contact outro: logo scale + gold line
+    var finalBox = document.querySelector('.final');
+    if (finalBox) {
+      gsap.fromTo(finalBox.querySelector('img'), {opacity:0, scale:.94}, {opacity:1, scale:1, duration:1.4, ease:'power3.out',
+        scrollTrigger:{trigger:finalBox, start:'top 80%', once:true}});
+    }
+  })();
 
 
   (function(){
@@ -74,7 +122,7 @@
       h1.querySelectorAll('.word > span').forEach(function(s, i){ s.style.transitionDelay = (0.12 + i * 0.09) + 's'; });
     }
     var hero = document.querySelector('.hero');
-    setTimeout(function(){ if (hero) hero.classList.add('ready'); }, 2100);
+    setTimeout(function(){ if (hero) hero.classList.add('ready'); }, 3350);
     var introEl = document.getElementById('intro');
     if (introEl) introEl.addEventListener('click', function(){ if (hero) hero.classList.add('ready'); });
     // Gentle 3D tilt on work cards (desktop pointer only)
@@ -143,12 +191,12 @@
       var num = parseInt(el.textContent.replace(/[^0-9]/g,''), 10);
       if (!num) return;
       var suffix = el.textContent.replace(/[0-9,]/g,''), obj = {v:0};
-      gsap.to(obj, { v:num, duration:2, delay:2.4, ease:'power3.out', onUpdate:function(){
+      gsap.to(obj, { v:num, duration:2, delay:3.7, ease:'power3.out', onUpdate:function(){
         el.textContent = Math.round(obj.v).toLocaleString('en-IN') + suffix;
       } });
     });
     // Giant wordmark reveal
-    gsap.fromTo('.giant', {y:80, opacity:0, letterSpacing:'.08em'}, {y:0, opacity:1, letterSpacing:'-.03em', duration:1.3, delay:2.1, ease:'power4.out'});
+    gsap.fromTo('.giant', {y:80, opacity:0, letterSpacing:'.08em'}, {y:0, opacity:1, letterSpacing:'-.03em', duration:1.3, delay:3.35, ease:'power4.out'});
     // Intro phones float
     gsap.to('.intro-phones .phone', { y:-10, duration:1.6, ease:'sine.inOut', yoyo:true, repeat:-1, stagger:.18 });
   })();

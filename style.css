@@ -234,3 +234,27 @@
   #progress { background:linear-gradient(90deg,#c9a35c,#0f766e,#e4572e); }
   .work-tag { color:#8a6d2f; }
   .nav-links a::after { background:#c9a35c; }
+  /* Cinematic roadmap: opening */
+  #intro { gap:20px; }
+  .intro-grain { position:absolute; inset:0; opacity:.07; pointer-events:none; background-image:radial-gradient(rgba(255,255,255,.9) 1px, transparent 1px); background-size:3px 3px; animation:grainShift .5s steps(3) infinite; }
+  @keyframes grainShift { 0%{transform:translate(0,0)} 50%{transform:translate(-6px,4px)} 100%{transform:translate(4px,-5px)} }
+  .intro-sweep { position:absolute; top:0; bottom:0; width:120px; left:-160px; background:linear-gradient(100deg,transparent,rgba(201,163,92,.28),transparent); transform:skewX(-14deg); animation:sweep 1.8s .35s ease forwards; }
+  @keyframes sweep { to { left:110%; } }
+  .intro-mark { width:104px; height:104px; border-radius:22px; object-fit:cover; opacity:0; transform:scale(.96); animation:markIn 1.5s .55s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes markIn { to { opacity:1; transform:scale(1); } }
+  .intro-word span { animation-delay:1.15s; }
+  .intro-word span:nth-child(2) { animation-delay:1.24s; } .intro-word span:nth-child(3) { animation-delay:1.33s; }
+  .intro-word span:nth-child(4) { animation-delay:1.42s; } .intro-word span:nth-child(5) { animation-delay:1.51s; }
+  .intro-word span:nth-child(6) { animation-delay:1.60s; } .intro-word span:nth-child(7) { animation-delay:1.69s; }
+  .intro-line { animation-delay:1.9s; }
+  #intro .intro-tag { animation-delay:2.25s; text-align:center; max-width:88vw; line-height:1.9; }
+  .intro-count { display:none; }
+  /* Roadmap: work mask, services underline, process line, team mask */
+  .work-card { clip-path:inset(0 0 0 0); }
+  .service { position:relative; }
+  .service::after { content:""; position:absolute; left:6px; bottom:0; height:2px; width:0; background:#c9a35c; transition:width .35s ease; }
+  .service:hover::after { width:calc(100% - 12px); }
+  .member .photo { overflow:hidden; }
+  .member .photo img { transition:transform 2.6s cubic-bezier(.16,1,.3,1); }
+  .member:hover .photo img { transform:scale(1.05); }
+  .final img { animation:none; }
